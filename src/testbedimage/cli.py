@@ -72,10 +72,7 @@ def deploy(args):
                           keyfile=args.ssh_keyfile)
     tbi = TestbedImage()
     tbi.image_list = args.images.split(",")
-    try:
-        tbi.deploy_images(sshconfig)
-    except Exception as e:
-        logger.critical(e)
+    tbi.deploy_images(sshconfig)
 
 
 @subcommand([argument("-u", "--url", help="Url to the images",
@@ -91,10 +88,7 @@ def proxy_import(args):
 
     webcfg = Webconfig(url=args.url, local_path=args.local_path)
     tbi = TestbedImage()
-    try:
-        tbi.get_images(webcfg)
-    except Exception as e:
-        logger.critical(e)
+    tbi.get_images(webcfg)
 
 
 @subcommand([argument("-u", "--url", help="url to the images",
@@ -107,43 +101,28 @@ def import_images(args):
 
     webcfg = Webconfig(url=args.url)
     tbi = TestbedImage()
-    try:
-        tbi.import_images(webcfg)
-    except Exception as e:
-        logger.critical(e)
+    tbi.import_images(webcfg)
 
 
 @subcommand([argument("-I", "--images", help="imagenames seperated by comma",
                       default=DEFAULT_IMAGE_LIST)])
 def list_images(args):
-    logger = logging.getLogger("rich")
     tbi = TestbedImage()
     tbi.image_list = args.images.split(",")
-    try:
-        tbi.list_images()
-    except Exception as e:
-        logger.critical(e)
+    tbi.list_images()
 
 
 @subcommand([argument("-I", "--images", help="imagenames seperated by comma",
                       default=DEFAULT_IMAGE_LIST)])
 def delete_images(args):
-    logger = logging.getLogger("rich")
     tbi = TestbedImage()
     tbi.image_list = args.images.split(",")
-    try:
-        tbi.delete_images()
-    except Exception as e:
-        logger.critical(e)
+    tbi.delete_images()
 
 
 @subcommand([argument("-u", "--url", help="url to the images",
                       default="https://aecidimages.ait.ac.at/current")])
 def manifest(args):
-    logger = logging.getLogger("rich")
     tbi = TestbedImage()
     webcfg = Webconfig(url=args.url)
-    try:
-        tbi.manifest(webcfg)
-    except Exception as e:
-        logger.critical(e)
+    tbi.manifest(webcfg)

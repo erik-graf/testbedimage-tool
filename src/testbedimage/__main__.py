@@ -20,10 +20,12 @@ def main():
     args = cli.parse_args()
     if args.subcommand is None:
         cli.print_help()
-    else:
+        sys.exit(1)
+    try:
         args.func(args)
-
-    sys.exit(1)
+    except Exception as e:
+        logging.getLogger("rich").critical(e)
+        sys.exit(1)
 
 
 if __name__ == '__main__':
