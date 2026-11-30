@@ -130,6 +130,10 @@ class TestbedImage(SFTPClient, HttpClient):
         imageserver = ImageServer()
         for image in images:
             ret = imageserver.find_image_by_name(image)
+            if not ret:
+                # printed, not logged: default log level is CRITICAL
+                Console().print(f"[yellow]Image {image} not found, skipping.")
+                continue
             msg = f"Do you really want to delete {ret.name}?"
             choice = Prompt.ask(msg, choices=["y", "N"], default="N")
             if choice == "y":
