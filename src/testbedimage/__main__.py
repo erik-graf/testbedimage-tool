@@ -21,8 +21,12 @@ def main():
     if args.subcommand is None:
         cli.print_help()
         sys.exit(1)
-
-    sys.exit(args.func(args))
+    # handlers may return an exit code or raise; SystemExit is not an Exception
+    try:
+        sys.exit(args.func(args))
+    except Exception as e:
+        logging.getLogger("rich").critical(e)
+        sys.exit(1)
 
 
 if __name__ == '__main__':
