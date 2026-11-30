@@ -67,7 +67,8 @@ def deploy(args):
     sshconfig = SSHConfig(server=args.ssh_server,
                           port=args.ssh_port,
                           username=args.ssh_user,
-                          password=args.ssh_port,
+                          password=args.ssh_pass,
+                          passphrase=args.ssh_passphrase,
                           directory=args.ssh_directory,
                           keyfile=args.ssh_keyfile)
     tbi = TestbedImage()
