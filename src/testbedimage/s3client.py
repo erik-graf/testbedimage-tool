@@ -50,6 +50,10 @@ class S3Client:
         self.client = session.client("s3", endpoint_url=config.endpoint_url,
                                      region_name=config.region)
 
+    def _acl(self) -> dict:
+        # public-read: anonymous download only, no write or delete
+        return {"ACL": "public-read"} if self.config.public else {}
+
     def create_directory(self) -> str:
         timestamp = datetime.now().isoformat(timespec='seconds')
         self.release_prefix = "/".join(filter(None, (
@@ -65,13 +69,15 @@ class S3Client:
                                   preferred_transfer_client="classic")
         self.client.upload_fileobj(
             ChunkReader(chunks), self.config.bucket,
-            self.release_prefix + "/" + filename, Config=transfer)
+            self.release_prefix + "/" + filename, Config=transfer,
+            ExtraArgs=self._acl())
 
     def upload_manifest(self, mfst: Manifest):
         self.client.put_object(Bucket=self.config.bucket,
                                Key=self.release_prefix + "/Manifest.json",
                                Body=mfst.json().encode("utf-8"),
-                               ContentType="application/json")
+                               ContentType="application/json",
+                               **self._acl())
 
     def get_object(self, filename):
         key = "/".join(filter(None, (self.config.prefix.strip("/"), filename)))

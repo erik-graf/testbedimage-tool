@@ -63,6 +63,8 @@ def subcommand(args=[], parent=subparsers):
              argument("--s3-region"),
              argument("--s3-prefix"),
              argument("--s3-profile"),
+             argument("--s3-public", action="store_true", default=None,
+                      help="make uploaded objects publicly readable"),
              argument("-d", "--debug", action='store_true')])
 def deploy(args):
     logger = logging.getLogger("rich")
@@ -71,13 +73,14 @@ def deploy(args):
 
     if any(value is not None for value in (
             args.s3_bucket, args.s3_endpoint, args.s3_region,
-            args.s3_prefix, args.s3_profile)):
+            args.s3_prefix, args.s3_profile, args.s3_public)):
         if not args.s3_bucket:
             cli.error("S3 destination options require --s3-bucket")
         config = S3Config(bucket=args.s3_bucket,
                           endpoint_url=args.s3_endpoint,
                           region=args.s3_region, prefix=args.s3_prefix or "",
-                          profile=args.s3_profile)
+                          profile=args.s3_profile,
+                          public=bool(args.s3_public))
         try:
             tbi = TestbedImage()
             tbi.image_list = args.images.split(",")
