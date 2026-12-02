@@ -24,3 +24,4 @@ class S3Config(BaseModel):
     region: Optional[str] = None
     prefix: str = ""
     profile: Optional[str] = None
+    public: bool = False
